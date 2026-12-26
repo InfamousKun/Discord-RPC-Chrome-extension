@@ -1,0 +1,64 @@
+{
+  "manifest_version": 3,
+  "name": "Eye",
+  "version": "2.0.0",
+  "description": "Shows what you are watching and listening to on your Discord profile.",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEArZh7TSaG01I0I6wueF+8KQttG5h2eJsek6pmmm7bLrHUuj7Lr6uuJJByHlA4qAxgkfXqslU2rJFLdd/MWmN0t+sFqkQ3gwYDaZq53UT6EPOiFbooxy0Qowo4/uV2mXwTKegh4GcPlFCUMxyEonvJ88MZ4PbRXSF1BRPuPfL55Ucj0yiOeCfCs22F2BzbszqQSsyPjO5izBep8IBaXRKQ9JLEiADQqh+Nq98PN0ZCm8+ec1IPvB+kKcREgtBw6yQChGXOu8qEhCcmKX0Pxj1CWISGEW7xjiwQ6db6RsjH2APV8dXExQSiwprbKWzxZ6vHzE+07V9zXO3VfpkvrI9ASQIDAQAB",
+  "permissions": [
+    "nativeMessaging",
+    "storage"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://anisuge.tv/*"
+      ],
+      "js": [
+        "page.js"
+      ]
+    },
+    {
+      "matches": [
+        "https://megaplay.buzz/*",
+        "https://vidtube.site/*"
+      ],
+      "js": [
+        "share.js",
+        "player.js"
+      ],
+      "all_frames": true,
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "https://www.youtube.com/*",
+        "https://music.youtube.com/*",
+        "https://x.com/*",
+        "https://www.instagram.com/*"
+      ],
+      "js": [
+        "share.js",
+        "sites.js"
+      ]
+    }
+  ],
+  "icons": {
+    "16": "images/icon16.png",
+    "32": "images/icon32.png",
+    "48": "images/icon48.png",
+    "128": "images/icon128.png"
+  },
+  "action": {
+    "default_title": "Eye",
+    "default_icon": {
+      "16": "images/icon16.png",
+      "32": "images/icon32.png",
+      "48": "images/icon48.png",
+      "128": "images/icon128.png"
+    },
+    "default_popup": "popup.html"
+  }
+}

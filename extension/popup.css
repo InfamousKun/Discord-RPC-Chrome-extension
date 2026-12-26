@@ -1,0 +1,99 @@
+:root {
+  --night: #12070c;
+  --dusk: #2b0e17;
+  --light: #fff1ee;
+  --ash: #d6adaf;
+  --glow: #ff6f61;
+}
+[hidden] { display: none !important; }
+body {
+  position: relative;
+  width: 340px;
+  margin: 0;
+  background: var(--night);
+  color: var(--light);
+  font: 14px/1.45 "Segoe UI", system-ui, sans-serif;
+}
+/* The eye: lit while sharing, dim when switched off. */
+body::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 220px;
+  background: linear-gradient(transparent 60%, var(--night)), url(images/eye.svg) center / cover;
+  transition: opacity .5s;
+}
+body.off::before { opacity: .3; }
+main {
+  position: relative;
+  padding: 186px 20px 18px;
+}
+h1 {
+  margin: 0;
+  font: 600 24px/1.2 "Sitka Heading", Georgia, serif;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+  text-shadow: 0 1px 10px var(--night);
+}
+p { margin: 6px 0 0; color: var(--ash); }
+#status:empty { display: none; }
+#status.shown { color: var(--glow); }
+progress {
+  appearance: none;
+  display: block;
+  width: 100%;
+  height: 4px;
+  margin: 14px 0 10px;
+  border: 0;
+}
+progress::-webkit-progress-bar { background: var(--dusk); border-radius: 2px; }
+progress::-webkit-progress-value { background: var(--light); border-radius: 2px; }
+ol { margin: 10px 0 14px; padding-left: 20px; color: var(--ash); }
+li + li { margin-top: 4px; }
+a { color: var(--glow); }
+#setup { display: grid; grid-template-columns: 1fr auto; gap: 6px 8px; }
+#setup ol, #setup label { grid-column: 1 / -1; margin-bottom: 0; }
+#clientId, #setup button {
+  box-sizing: border-box;
+  min-width: 0;
+  height: 36px;
+  padding: 0 12px;
+  border: 1px solid #a85563;
+  border-radius: 6px;
+  background: var(--dusk);
+  color: inherit;
+  font: inherit;
+}
+#setup button { border-color: var(--light); background: var(--light); color: var(--night); font-weight: 600; cursor: pointer; }
+#change {
+  margin-top: 10px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ash);
+  font: inherit;
+  font-size: 13px;
+  text-decoration: underline;
+  cursor: pointer;
+}
+#share {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 20px;
+  background: var(--dusk);
+  cursor: pointer;
+}
+/* The switch is a small eye: red with a bright pupil when on. */
+#enabled {
+  appearance: none;
+  width: 40px;
+  height: 22px;
+  margin: 0;
+  border-radius: 11px;
+  background: radial-gradient(circle at 11px, #a0727a 7px, transparent 7.5px) var(--night);
+  cursor: pointer;
+}
+#enabled:checked { background: radial-gradient(circle at 29px, #fff 7px, transparent 7.5px) #c8141f; }
+:focus-visible { outline: 2px solid var(--light); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { body::before { transition: none; } }

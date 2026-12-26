@@ -1,0 +1,9 @@
+{
+  "name": "tv.anisuge.discord",
+  "description": "Eye helper for Discord",
+  "path": "host.bat",
+  "type": "stdio",
+  "allowed_origins": [
+    "chrome-extension://baklpapoekjahpmckhefegmiocgnbdca/"
+  ]
+}
