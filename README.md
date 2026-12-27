@@ -76,6 +76,10 @@ cd host
 node --test
 ```
 
+## Support
+
+[Support me on Ko-fi](https://ko-fi.com/infamouskun)
+
 ## License
 
 [MIT](LICENSE). Eye is not affiliated with Discord or any of the sites it supports.
