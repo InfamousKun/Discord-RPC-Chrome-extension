@@ -19,7 +19,7 @@ A playing video or song comes first. X and Instagram show only while their tab i
 
 You need Windows, Google Chrome and the [Discord desktop app](https://discord.com/download).
 
-1. **[Download Eye](https://github.com/InfamousKun/eye/archive/refs/heads/main.zip)**, right-click the zip and choose **Extract All**. Put the folder somewhere it can stay.
+1. **[Download Eye](https://github.com/InfamousKun/Discord-RPC-Chrome-extension/archive/refs/heads/main.zip)**, right-click the zip and choose **Extract All**. Put the folder somewhere it can stay.
 2. Double-click **`install.bat`**. It installs [Node.js](https://nodejs.org) if you don't have it, and connects Eye to Chrome. If Windows shows a warning, choose **More info**, then **Run anyway**.
 3. In Chrome, open `chrome://extensions` and turn on **Developer mode** at the top right.
 4. Click **Load unpacked** and choose the **`extension`** folder.
@@ -50,7 +50,7 @@ The Application ID is not a secret. Never share a bot token or your password; Ey
 | "Open the Discord desktop app" | Discord in a browser tab is not enough. Eye retries every 15 seconds. |
 | "Run install.bat" | Run `install.bat` again. This also happens if you moved the folder. |
 | "Invalid Client ID" | Copy the Application ID again and use **Change Application ID** in the popup. |
-| A site stopped showing up | Refresh the tab. If that doesn't help, [open an issue](https://github.com/InfamousKun/eye/issues). |
+| A site stopped showing up | Refresh the tab. If that doesn't help, [open an issue](https://github.com/InfamousKun/Discord-RPC-Chrome-extension/issues). |
 
 ## Update or uninstall
 
